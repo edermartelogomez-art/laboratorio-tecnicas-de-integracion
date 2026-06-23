@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integración — Matemáticas II · UDI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#F8FAFC;--bg3:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--border2:#CBD5E1;
+  --blue:#1D4ED8;--blue-bg:#EFF6FF;--blue-b:#BFDBFE;--blue-d:#1E3A8A;
+  --green:#15803D;--green-bg:#F0FDF4;--green-b:#BBF7D0;--green-d:#14532D;
+  --red:#DC2626;--red-bg:#FEF2F2;--red-b:#FECACA;--red-d:#7F1D1D;
+  --yellow:#B45309;--yellow-bg:#FFFBEB;--yellow-b:#FDE68A;
+  --purple:#7C3AED;--purple-bg:#F5F3FF;--purple-b:#DDD6FE;
+  --mono:'Courier New',monospace;--sans:'Segoe UI',system-ui,sans-serif;
+  --r:10px;--r2:14px;
+}
+body{font-family:var(--sans);background:var(--bg3);color:var(--text);min-height:100vh;padding:0 0 4rem}
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:.65rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.topbar-left h1{font-size:13px;font-weight:600;color:var(--text)}
+.topbar-left p{font-size:11px;color:var(--muted);margin-top:2px}
+.topbar-right{text-align:right}
+.topbar-right p{font-size:11px;color:var(--muted)}
+.topbar-right span{font-size:12px;font-weight:600;color:var(--blue)}
+.pbar{height:3px;background:var(--blue-bg)}
+.pfill{height:100%;background:var(--blue);transition:width .4s;width:8%}
+.nav-pills{display:flex;gap:4px;padding:.85rem 1.5rem .4rem;flex-wrap:wrap;max-width:980px;margin:0 auto}
+.pill{font-size:10px;font-weight:600;padding:4px 9px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer;transition:all .15s}
+.pill:hover{background:var(--bg2)}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.done{background:var(--green-bg);border-color:var(--green-b);color:var(--green)}
+.sec{display:none;max-width:980px;margin:0 auto;padding:0 1.5rem 2.5rem;animation:fi .18s ease}
+.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;padding-top:1.25rem}
+.stitle{font-size:22px;font-weight:700;margin-bottom:.25rem;color:var(--text)}
+.sdesc{font-size:13px;color:var(--muted);margin-bottom:1.1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);line-height:1.6}
+.box{border-radius:var(--r2);padding:.95rem 1.1rem;border:1px solid;margin-bottom:.65rem}
+.bl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.45rem}
+.box p,.box li{font-size:13px;line-height:1.75;color:var(--text)}
+.box ul,.box ol{padding-left:1.3rem}
+.box li{margin-bottom:.25rem}
+.bi{background:var(--blue-bg);border-color:var(--blue-b)}.bi .bl{color:var(--blue)}
+.bk{background:var(--bg2);border-color:var(--border)}.bk .bl{color:var(--muted)}
+.bw{background:var(--yellow-bg);border-color:var(--yellow-b)}.bw .bl{color:var(--yellow)}
+.be{background:var(--red-bg);border-color:var(--red-b)}.be .bl{color:var(--red)}
+.bs{background:var(--green-bg);border-color:var(--green-b)}.bs .bl{color:var(--green)}
+.bp{background:var(--purple-bg);border-color:var(--purple-b)}.bp .bl{color:var(--purple)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem}
+.formula{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .95rem;margin:.4rem 0;font-size:13px;color:var(--blue-d);line-height:2.1;display:block;font-family:var(--mono)}
+.formula-center{text-align:center;font-size:14px}
+.eg-box{background:var(--bg2);padding:.75rem .95rem;margin:.45rem 0;font-size:13px;border-left:3px solid var(--blue-b);border-radius:0 var(--r) var(--r) 0;line-height:1.85;color:var(--text)}
+.app-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:1rem;margin-bottom:.65rem}
+.app-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.3rem}
+.app-title{font-size:14px;font-weight:600;margin-bottom:.35rem;color:var(--text)}
+.app-body{font-size:13px;color:var(--muted);line-height:1.65}
+.op-row{display:flex;align-items:center;gap:.5rem;margin:.4rem 0;flex-wrap:wrap}
+.op-lbl{font-size:12px;color:var(--blue);font-family:var(--mono);background:var(--blue-bg);border:1px solid var(--blue-b);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.step-row{display:flex;gap:.5rem;align-items:flex-start;margin-bottom:.4rem}
+.sn{width:22px;height:22px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.nota{margin-top:.6rem;background:var(--bg);border:1px solid var(--blue-b);border-radius:var(--r);padding:.65rem .85rem;font-size:12px;color:var(--blue-d);line-height:1.7}
+.btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 16px;border-radius:var(--r);border:1px solid var(--border);background:var(--bg);cursor:pointer;color:var(--text);transition:all .15s}
+.btn:hover{background:var(--bg2)}
+.btn-p{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-p:hover{background:var(--blue-d)}
+.btn-g{color:var(--muted);border-color:transparent;background:transparent}
+.btn-g:hover{background:var(--bg2);border-color:var(--border);color:var(--text)}
+.nav-btns{display:flex;justify-content:space-between;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border)}
+.sol-btn{font-family:var(--sans);font-size:12px;font-weight:600;padding:5px 13px;border-radius:var(--r);border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--muted);transition:all .15s;margin-top:.5rem}
+.sol-btn:hover{background:var(--bg2)}
+.sol-body{display:none;margin-top:.75rem;border-top:1px solid var(--border);padding-top:.75rem}
+.sol-body.show{display:block}
+.sol-tag{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:.5rem}
+.sol-parte{margin-bottom:.65rem}
+.sol-lbl{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:.25rem;text-transform:uppercase;letter-spacing:.06em}
+.qopt{width:100%;display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .85rem;border-radius:var(--r);border:1px solid var(--border);cursor:pointer;transition:all .15s;background:var(--bg);font-size:13px;color:var(--text);text-align:left;margin-bottom:.35rem;font-family:var(--sans)}
+.qopt:hover{background:var(--bg2);border-color:var(--border2)}
+.qopt.sel{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-d)}
+.qopt.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-d);pointer-events:none}
+.qopt.bad{border-color:var(--red);background:var(--red-bg);color:var(--red-d);pointer-events:none}
+.qltr{width:20px;height:20px;border-radius:50%;background:var(--bg3);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.qfb{font-size:12px;margin-top:.5rem;padding:.6rem .85rem;border-radius:var(--r);display:none;line-height:1.6}
+.qfb.show{display:block}
+.qfb.ok{background:var(--green-bg);color:var(--green-d);border:1px solid var(--green-b)}
+.qfb.bad{background:var(--red-bg);color:var(--red-d);border:1px solid var(--red-b)}
+.score-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:2.5rem;text-align:center;margin-top:1rem;display:none}
+.score-card.show{display:block}
+.score-num{font-size:52px;font-weight:700;color:var(--blue)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
+.stat{background:var(--bg2);border-radius:var(--r);padding:.65rem;text-align:center}
+.stat-n{font-size:22px;font-weight:700;color:var(--blue)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px}
+.parcial-header{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.1rem;margin-bottom:1rem;text-align:center}
+.parcial-titulo{font-size:16px;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.parcial-sub{font-size:12px;color:var(--muted)}
+.pregunta{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:1rem;overflow:hidden}
+.preg-head{padding:.85rem 1rem;border-bottom:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;gap:.75rem}
+.preg-num{min-width:32px;height:32px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.preg-titulo{font-size:13px;font-weight:600;color:var(--text)}
+.preg-pts{font-size:11px;color:var(--muted);margin-left:auto}
+.preg-body{padding:.85rem 1rem}
+.preg-enun{font-size:13px;color:var(--text);line-height:1.75;margin-bottom:.65rem}
+.parte{font-size:13px;color:var(--text);line-height:1.65;padding:.5rem .75rem;background:var(--bg2);border-radius:var(--r);border-left:3px solid var(--blue-b);margin-bottom:.4rem}
+.table-wrap{overflow-x:auto;margin:.5rem 0}
+table{border-collapse:collapse;font-size:12px;width:100%}
+th{background:var(--blue);color:#fff;padding:7px 12px;text-align:left;font-weight:600;font-size:11px}
+td{padding:7px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px}
+tr:nth-child(even) td{background:var(--bg2)}
+hr{border:none;border-top:1px solid var(--border);margin:1rem 0}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.05em}
+.badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-b)}
+.badge-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)}
+.badge-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.nav-pills,.sec{padding-left:1rem;padding-right:1rem}.topbar-right{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <h1>Integración &mdash; Antiderivadas, Integral Definida y Técnicas</h1>
+    <p>Matemáticas II &nbsp;&middot;&nbsp; Administración de Empresas &nbsp;&middot;&nbsp; UDI</p>
+  </div>
+  <div class="topbar-right">
+    <p>Docente</p>
+    <span>Eder Santiago Martelo Gómez</span>
+  </div>
+</div>
+<div class="pbar"><div class="pfill" id="prog"></div></div>
+<div class="nav-pills" id="nav"></div>
+<div id="secs"></div>
+
+<script>
+const SECS=[
+  {id:'s0', label:'1. Introducción'},
+  {id:'s1', label:'2. Antiderivadas'},
+  {id:'s2', label:'3. Integral indefinida'},
+  {id:'s3', label:'4. Tabla de integrales'},
+  {id:'s4', label:'5. Integral definida'},
+  {id:'s5', label:'6. Sumas de Riemann'},
+  {id:'s6', label:'7. TFC'},
+  {id:'s7', label:'8. Sustitución'},
+  {id:'s8', label:'9. Por partes'},
+  {id:'s9', label:'10. Actividades'},
+  {id:'s10',label:'11. Quiz'},
+  {id:'s11',label:'12. Simulacro'},
+];
+let cur=0;
+const nav=document.getElementById('nav');
+const secsEl=document.getElementById('secs');
+SECS.forEach((s,i)=>{
+  const p=document.createElement('button');
+  p.className='pill'+(i===0?' on':'');p.textContent=s.label;p.onclick=()=>goSec(i);nav.appendChild(p);
+  const d=document.createElement('div');
+  d.id=s.id;d.className='sec'+(i===0?' on':'');
+  d.innerHTML=`<div id="${s.id}-body"></div>`;
+  secsEl.appendChild(d);
+});
+function goSec(n){
+  document.getElementById(SECS[cur].id).classList.remove('on');
+  nav.children[cur].classList.remove('on');
+  cur=n;
+  document.getElementById(SECS[cur].id).classList.add('on');
+  nav.children[cur].classList.add('on');
+  document.getElementById('prog').style.width=((cur+1)/SECS.length*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nb(n){
+  return `<div class="nav-btns">${n>0?`<button class="btn btn-g" onclick="goSec(${n-1})">&#8592; ${SECS[n-1].label}</button>`:'<span></span>'}<button class="btn btn-p" onclick="goSec(${Math.min(n+1,SECS.length-1)})">${n+1<SECS.length?'Siguiente: '+SECS[n+1].label+' &#8594;':'Completado ✓'}</button></div>`;
+}
+
+/* ══ S0: INTRODUCCIÓN ══ */
+document.getElementById('s0-body').innerHTML=`
+<div class="stag">Sección 1</div>
+<div class="stitle">¿Qué es la integración?</div>
+<div class="sdesc">La integración es el proceso inverso de la derivación. Si la derivada mide el cambio instantáneo, la integral reconstruye la cantidad total a partir de esos cambios. En administración, nos permite calcular costos acumulados, ingresos totales y áreas bajo curvas de demanda.</div>
+
+<div class="app-card">
+  <div class="app-tag">Contexto — Administración de Empresas</div>
+  <div class="app-title">Dos grandes problemas que originan el cálculo</div>
+  <div class="app-body">El cálculo nació de dos preguntas: <strong>¿cómo medir el cambio en un instante?</strong> (→ derivada) y <strong>¿cómo reconstruir una cantidad total a partir de cambios conocidos?</strong> (→ integral). En negocios: si conocemos la <em>tasa de cambio</em> del costo por unidad producida, la integral nos da el costo total acumulado.</div>
+</div>
+
+<div class="g2">
+  <div class="box bi" style="margin-bottom:0">
+    <div class="bl">Derivar → conocer el cambio</div>
+    <p>Parte de <strong>F(x)</strong> y produce <strong>F'(x)</strong>.<br>Mide la tasa de cambio instantánea.<br>En potencias, baja el exponente.<br><br><em>Ejemplo:</em></p>
+    <div class="formula">d/dx (x³) = 3x²</div>
+  </div>
+  <div class="box bs" style="margin-bottom:0">
+    <div class="bl">Integrar → reconstruir la función</div>
+    <p>Parte de <strong>f(x)</strong> y busca <strong>F(x)</strong> tal que F'(x)=f(x).<br>Recupera una función acumulada.<br>En potencias, sube el exponente.<br><br><em>Ejemplo:</em></p>
+    <div class="formula">∫ 3x² dx = x³ + C</div>
+  </div>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Ruta del curso</p>
+<div class="g3">
+  <div class="box bk" style="margin-bottom:0">
+    <div class="bl">Primer bloque</div>
+    <ul>
+      <li>Antiderivadas y primitivas</li>
+      <li>Integral indefinida y constante C</li>
+      <li>Tabla básica de integrales</li>
+    </ul>
+  </div>
+  <div class="box bk" style="margin-bottom:0">
+    <div class="bl">Segundo bloque</div>
+    <ul>
+      <li>Integral definida y límites</li>
+      <li>Sumas de Riemann</li>
+      <li>Teorema Fundamental del Cálculo</li>
+    </ul>
+  </div>
+  <div class="box bk" style="margin-bottom:0">
+    <div class="bl">Tercer bloque</div>
+    <ul>
+      <li>Método de sustitución</li>
+      <li>Integración por partes</li>
+      <li>Selección de técnica</li>
+    </ul>
+  </div>
+</div>
+${nb(0)}`;
+
+/* ══ S1: ANTIDERIVADAS ══ */
+document.getElementById('s1-body').innerHTML=`
+<div class="stag">Sección 2</div>
+<div class="stitle">Antiderivadas y primitivas</div>
+<div class="sdesc">Una antiderivada (también llamada primitiva) de f(x) es cualquier función F(x) cuya derivada sea f(x). El proceso de encontrarla es la integración.</div>
+
+<div class="box bi">
+  <div class="bl">Definición</div>
+  <p>F(x) es una <strong>antiderivada</strong> de f(x) si se cumple que:</p>
+  <div class="formula formula-center">F'(x) = f(x)</div>
+  <p style="margin-top:.4rem">Se lee: "F prima de x es igual a f de x".</p>
+</div>
+
+<div class="eg-box">
+  <strong>Ejemplo básico:</strong><br>
+  F(x) = x³ es una antiderivada de f(x) = 3x²<br>
+  Porque: d/dx (x³) = 3x² ✓<br><br>
+  <strong>También son antiderivadas de 3x²:</strong><br>
+  x³ + 5 &nbsp;&nbsp; x³ − 10 &nbsp;&nbsp; x³ + 100<br>
+  Todas tienen la misma derivada: d/dx(x³ + C) = 3x² para cualquier C.
+</div>
+
+<div class="box bw">
+  <div class="bl">La constante de integración C</div>
+  <p>La constante desaparece al derivar. Por eso, al integrar, debe recuperarse como una constante arbitraria <strong>C</strong>. Omitir C es un error conceptual: no muestra la familia completa de antiderivadas.</p>
+</div>
+
+<div class="box be">
+  <div class="bl">Error frecuente</div>
+  <p>Escribir ∫ 3x² dx = x³ es <strong>incompleto</strong>. La respuesta correcta es x³ + C, porque infinitas funciones tienen la misma derivada 3x².</p>
+</div>
+
+<div class="app-card">
+  <div class="app-tag">Aplicación — Costo marginal</div>
+  <div class="app-title">Reconstruir la función de costo</div>
+  <div class="app-body">Si la empresa conoce que su costo marginal (cambio del costo por unidad) es r(q) = 8000 + 20q, entonces la función de costo acumulado se obtiene integrando: C(q) = ∫(8000 + 20q) dq = 8000q + 10q² + C. La constante C representa el costo fijo inicial.</div>
+</div>
+${nb(1)}`;
+
+/* ══ S2: INTEGRAL INDEFINIDA ══ */
+document.getElementById('s2-body').innerHTML=`
+<div class="stag">Sección 3</div>
+<div class="stitle">Integral indefinida — notación y propiedades</div>
+<div class="sdesc">La integral indefinida es la familia completa de antiderivadas de una función. Su símbolo resume cuatro elementos clave que deben leerse e interpretarse correctamente.</div>
+
+<div class="box bi">
+  <div class="bl">Definición</div>
+  <p>Si F'(x) = f(x), la <strong>integral indefinida</strong> de f(x) es:</p>
+  <div class="formula formula-center">∫ f(x) dx = F(x) + C</div>
+  <p style="margin-top:.4rem;font-size:12px;color:var(--muted)">Se lee: "integral de f de x con respecto a x".</p>
+</div>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Símbolo</th><th>Nombre</th><th>Significado</th></tr>
+  <tr><td>∫</td><td>Signo de integral</td><td>Indica el proceso de integración</td></tr>
+  <tr><td>f(x)</td><td>Integrando</td><td>Función que se desea integrar</td></tr>
+  <tr><td>dx</td><td>Diferencial</td><td>Indica la variable de integración</td></tr>
+  <tr><td>F(x)</td><td>Antiderivada</td><td>Función recuperada al integrar</td></tr>
+  <tr><td>C</td><td>Constante</td><td>Familia completa de antiderivadas</td></tr>
+</table>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Propiedades de linealidad</p>
+<div class="box bk">
+  <div class="bl">Reglas de operación</div>
+  <div class="formula">∫ k·f(x) dx = k · ∫ f(x) dx &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (constante × integral)
+∫ [f(x) + g(x)] dx = ∫f(x)dx + ∫g(x)dx &nbsp;&nbsp; (suma)
+∫ [f(x) − g(x)] dx = ∫f(x)dx − ∫g(x)dx &nbsp;&nbsp; (resta)</div>
+</div>
+
+<div class="eg-box">
+  <strong>Uso de la linealidad:</strong><br>
+  ∫ (3x² + 4x − 7) dx = ∫3x²dx + ∫4x dx − ∫7 dx<br>
+  = x³ + 2x² − 7x + C
+</div>
+
+<div class="box bw">
+  <div class="bl">El diferencial dx</div>
+  <p>Indica la variable de integración. Cuando aparezcan otras variables (t, q, u), el diferencial señala cuál variable se usa:</p>
+  <div class="formula">∫ 4t³ dt &nbsp;&nbsp;&nbsp; ∫ (5q+2) dq &nbsp;&nbsp;&nbsp; ∫ u² du</div>
+</div>
+${nb(2)}`;
+
+/* ══ S3: TABLA DE INTEGRALES ══ */
+document.getElementById('s3-body').innerHTML=`
+<div class="stag">Sección 4</div>
+<div class="stitle">Tabla básica de integrales</div>
+<div class="sdesc">La tabla reúne las integrales más frecuentes. Permite encontrar antiderivadas directamente sin reconstruirlas desde cero. Toda respuesta puede verificarse derivando el resultado.</div>
+
+<div class="g2">
+  <div class="box bi" style="margin-bottom:0">
+    <div class="bl">Constantes y potencias</div>
+    <div class="formula">∫ k dx = kx + C
+∫ xⁿ dx = xⁿ⁺¹/(n+1) + C &nbsp;(n ≠ −1)
+∫ 1/x dx = ln|x| + C
+∫ √x dx = ∫x^(1/2)dx = (2/3)x^(3/2)+C</div>
+  </div>
+  <div class="box bs" style="margin-bottom:0">
+    <div class="bl">Exponenciales</div>
+    <div class="formula">∫ eˣ dx = eˣ + C
+∫ aˣ dx = aˣ/ln(a) + C
+∫ e^(kx) dx = (1/k)e^(kx) + C</div>
+  </div>
+  <div class="box bp" style="margin-bottom:0;margin-top:.75rem">
+    <div class="bl">Trigonométricas elementales</div>
+    <div class="formula">∫ sin x dx = −cos x + C
+∫ cos x dx = sin x + C
+∫ sec²x dx = tan x + C</div>
+  </div>
+  <div class="box bw" style="margin-bottom:0;margin-top:.75rem">
+    <div class="bl">Regla de potencia — procedimiento</div>
+    <p>Para ∫ xⁿ dx (con n ≠ −1):</p>
+    <ol style="margin-top:.4rem">
+      <li>Aumentar el exponente en 1</li>
+      <li>Dividir entre el nuevo exponente</li>
+      <li>Agregar +C</li>
+    </ol>
+  </div>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Ejemplos guiados</p>
+<div class="eg-box">
+  <strong>Polinomio:</strong> ∫ (4x³ − 6x + 5) dx<br>
+  = ∫4x³dx − ∫6x dx + ∫5 dx<br>
+  = x⁴ − 3x² + 5x + C<br><br>
+  <strong>Verificación:</strong> d/dx(x⁴ − 3x² + 5x + C) = 4x³ − 6x + 5 ✓<br><br>
+  <strong>Exponentes negativos:</strong> ∫ (6x⁻² + 3x⁻¹) dx<br>
+  = 6·(x⁻¹/−1) + 3·ln|x| + C = −6/x + 3ln|x| + C<br><br>
+  <strong>Raíz como potencia:</strong> ∫ 4√x dx = ∫ 4x^(1/2) dx = 4·(x^(3/2))/(3/2) + C = (8/3)x^(3/2) + C<br><br>
+  <strong>Exponencial:</strong> ∫ (3/x + 2eˣ) dx = 3ln|x| + 2eˣ + C
+</div>
+
+<div class="box be">
+  <div class="bl">Caso especial n = −1</div>
+  <p>La regla de potencia <strong>no se aplica</strong> a x⁻¹. Aplicarla produciría x⁰/0 = división entre cero. La fórmula correcta es: ∫ (1/x) dx = ln|x| + C.</p>
+</div>
+
+<div class="app-card">
+  <div class="app-tag">Aplicación — Costo con condición inicial</div>
+  <div class="app-title">Determinar el costo total</div>
+  <div class="app-body">Si r(q) = 6000 + 30q es la variación del costo, entonces C(q) = ∫(6000+30q)dq = 6000q + 15q² + C. Si C(0) = 300000, entonces C = 300000, y la función final es C(q) = 6000q + 15q² + 300000.</div>
+</div>
+${nb(3)}`;
+
+/* ══ S4: INTEGRAL DEFINIDA ══ */
+document.getElementById('s4-body').innerHTML=`
+<div class="stag">Sección 5</div>
+<div class="stitle">Integral definida — área y acumulación</div>
+<div class="sdesc">La integral definida mide la acumulación de una función en un intervalo [a, b]. Geométricamente representa el área bajo la curva. En administración representa cantidades totales: ventas acumuladas, costo total, producción en un período.</div>
+
+<div class="g2">
+  <div class="box bi" style="margin-bottom:0">
+    <div class="bl">Integral indefinida vs definida</div>
+    <ul>
+      <li><strong>Indefinida:</strong> ∫f(x)dx = F(x)+C → familia de funciones, lleva +C</li>
+      <li><strong>Definida:</strong> ∫ₐᵇ f(x)dx → un número, sin +C</li>
+    </ul>
+  </div>
+  <div class="box bs" style="margin-bottom:0">
+    <div class="bl">Aplicaciones en negocios</div>
+    <ul>
+      <li>Velocidad → distancia recorrida</li>
+      <li>Ventas por día → ventas acumuladas</li>
+      <li>Costo por unidad → costo total</li>
+      <li>Producción por hora → producción total</li>
+    </ul>
+  </div>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Propiedades básicas</p>
+<div class="box bk">
+  <div class="bl">Propiedades de la integral definida</div>
+  <div class="formula">∫ₐᵃ f(x)dx = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (intervalo nulo)
+∫ₐᵇ f(x)dx = −∫ᵦᵃ f(x)dx &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (orientación)
+∫ₐᵇ f(x)dx = ∫ₐᶜ f(x)dx + ∫ᶜᵇ f(x)dx &nbsp;&nbsp;&nbsp;&nbsp; (aditividad)
+∫ₐᵇ kf(x)dx = k·∫ₐᵇ f(x)dx &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (escalar)</div>
+</div>
+
+<div class="eg-box">
+  <strong>Ejemplo con propiedades:</strong><br>
+  Si ∫₀³ f(x)dx = 10 y ∫₃⁵ f(x)dx = 7, entonces:<br>
+  ∫₀⁵ f(x)dx = 10 + 7 = <strong>17</strong><br>
+  ∫₅⁰ f(x)dx = −17<br>
+  ∫₂² f(x)dx = 0
+</div>
+
+<div class="box bw">
+  <div class="bl">Área neta vs área total</div>
+  <p>La integral definida calcula acumulación con signo: lo que está sobre el eje x cuenta positivo, lo que está bajo el eje x cuenta negativo. Si se quiere el área geométrica total: ∫ₐᵇ |f(x)| dx.</p>
+</div>
+${nb(4)}`;
+
+/* ══ S5: SUMAS DE RIEMANN ══ */
+document.getElementById('s5-body').innerHTML=`
+<div class="stag">Sección 6</div>
+<div class="stitle">Sumas de Riemann — el origen de la integral definida</div>
+<div class="sdesc">La integral definida nació de la idea de aproximar el área bajo una curva con rectángulos. Al aumentar el número de rectángulos hasta el infinito, la aproximación se convierte en el valor exacto.</div>
+
+<div class="box bi">
+  <div class="bl">Idea central</div>
+  <p>Para aproximar el área bajo f en [a,b] con n rectángulos:</p>
+  <div class="formula">Δx = (b−a)/n &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (ancho de cada rectángulo)
+Área rect. i = f(xᵢ*) · Δx &nbsp;&nbsp; (altura × base)
+Suma total ≈ Σᵢ f(xᵢ*) · Δx &nbsp; (suma de Riemann)</div>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Ejemplo desarrollado</p>
+<div class="eg-box">
+  <strong>Aproximar el área bajo f(x) = x² en [0, 2] con n = 4 rectángulos derechos:</strong><br><br>
+  Δx = (2−0)/4 = 0.5<br>
+  Puntos derechos: x₁=0.5, x₂=1, x₃=1.5, x₄=2<br><br>
+  <div class="table-wrap">
+  <table>
+    <tr><th>i</th><th>xᵢ</th><th>f(xᵢ) = xᵢ²</th><th>f(xᵢ)·Δx</th></tr>
+    <tr><td>1</td><td>0.5</td><td>0.25</td><td>0.125</td></tr>
+    <tr><td>2</td><td>1.0</td><td>1.00</td><td>0.500</td></tr>
+    <tr><td>3</td><td>1.5</td><td>2.25</td><td>1.125</td></tr>
+    <tr><td>4</td><td>2.0</td><td>4.00</td><td>2.000</td></tr>
+  </table>
+  </div>
+  Suma total ≈ 0.125 + 0.500 + 1.125 + 2.000 = <strong>3.75</strong><br><br>
+  Con rectángulos izquierdos: A_L ≈ 1.75 (subestima para f creciente)<br>
+  Con rectángulos derechos: A_R ≈ 3.75 (sobreestima para f creciente)<br>
+  El área exacta (con n→∞) es: ∫₀² x² dx = 8/3 ≈ 2.667
+</div>
+
+<div class="box bk">
+  <div class="bl">Notación sigma</div>
+  <div class="formula">Σᵢ₌₁ⁿ aᵢ = a₁ + a₂ + ... + aₙ
+
+Ejemplos:
+Σᵢ₌₁⁴ i = 1+2+3+4 = 10
+Σᵢ₌₁⁴ i² = 1+4+9+16 = 30
+Σᵢ₌₁⁴ 3 = 3+3+3+3 = 12</div>
+</div>
+
+<div class="box bi">
+  <div class="bl">Definición formal de integral definida</div>
+  <p>Cuando n→∞ y Δx→0, si la suma converge a un valor único:</p>
+  <div class="formula formula-center">∫ₐᵇ f(x) dx = lím(n→∞) Σᵢ₌₁ⁿ f(xᵢ*) · Δx</div>
+  <p style="margin-top:.4rem;font-size:12px;color:var(--muted)">Paralelo con la derivada: derivada = límite de razones de cambio / integral = límite de sumas de áreas.</p>
+</div>
+${nb(5)}`;
+
+/* ══ S6: TFC ══ */
+document.getElementById('s6-body').innerHTML=`
+<div class="stag">Sección 7</div>
+<div class="stitle">Teorema Fundamental del Cálculo (TFC)</div>
+<div class="sdesc">El TFC conecta la integral definida con las antiderivadas. Permite calcular áreas y acumulaciones exactas sin sumar rectángulos uno por uno — usando simplemente una antiderivada.</div>
+
+<div class="box bi">
+  <div class="bl">Enunciado operativo</div>
+  <p>Si F es una antiderivada de f en [a, b] (es decir, F'(x) = f(x)), entonces:</p>
+  <div class="formula formula-center">∫ₐᵇ f(x) dx = F(b) − F(a) = [F(x)]ₐᵇ</div>
+  <p style="margin-top:.4rem;font-size:12px;color:var(--muted)">Se lee: "evaluar F(x) desde a hasta b".</p>
+</div>
+
+<div class="box bw">
+  <div class="bl">Condición importante — continuidad</div>
+  <p>El TFC requiere que f sea <strong>continua</strong> en [a, b]. Si f tiene una discontinuidad dentro del intervalo (por ejemplo, 1/x en [−1, 1]), aplicar el TFC directamente produce resultados erróneos. Siempre verificar antes de calcular.</p>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Procedimiento en 4 pasos</p>
+<div class="box bk">
+  <div class="bl">Método</div>
+  <div class="step-row"><span class="sn">1</span><span style="font-size:13px">Encontrar una antiderivada F(x) de f(x).</span></div>
+  <div class="step-row"><span class="sn">2</span><span style="font-size:13px">Escribir [F(x)]ₐᵇ.</span></div>
+  <div class="step-row"><span class="sn">3</span><span style="font-size:13px">Calcular F(b) − F(a).</span></div>
+  <div class="step-row"><span class="sn">4</span><span style="font-size:13px">Interpretar el resultado si hay contexto.</span></div>
+  <div class="nota">En la integral definida <strong>no se escribe +C</strong> en la respuesta final. La constante se cancela: (F(b)+C) − (F(a)+C) = F(b) − F(a).</div>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Ejemplos con TFC</p>
+<div class="eg-box">
+  <strong>Ejemplo 1:</strong> ∫₀² (x²+1) dx<br>
+  F(x) = x³/3 + x<br>
+  = [x³/3 + x]₀² = (8/3 + 2) − 0 = 8/3 + 6/3 = <strong>14/3</strong><br><br>
+
+  <strong>Ejemplo 2:</strong> ∫₁³ (2x−1) dx<br>
+  F(x) = x² − x<br>
+  = [x²−x]₁³ = (9−3) − (1−1) = 6 − 0 = <strong>6</strong><br><br>
+
+  <strong>Ejemplo 3:</strong> ∫₁⁴ (1/x) dx<br>
+  F(x) = ln|x|<br>
+  = [ln|x|]₁⁴ = ln 4 − ln 1 = ln 4 − 0 = <strong>ln 4</strong><br><br>
+
+  <strong>Ejemplo 4:</strong> ∫₀³ 2eˣ dx<br>
+  F(x) = 2eˣ<br>
+  = [2eˣ]₀³ = 2e³ − 2e⁰ = <strong>2e³ − 2</strong>
+</div>
+
+<div class="app-card">
+  <div class="app-tag">Aplicación — Ventas acumuladas</div>
+  <div class="app-title">Calcular ventas totales en 6 semanas</div>
+  <div class="app-body">Si v(t) = 50 + 10t es la tasa de ventas (unidades/semana), las ventas acumuladas en 6 semanas son: ∫₀⁶(50+10t)dt = [50t + 5t²]₀⁶ = 300 + 180 = <strong>480 unidades</strong>. Las unidades: (unidades/semana)·(semana) = unidades.</div>
+</div>
+
+<div class="box be">
+  <div class="bl">Lista de errores frecuentes tipo parcial</div>
+  <ul>
+    <li>Omitir +C en integrales indefinidas</li>
+    <li>Escribir +C en integrales definidas</li>
+    <li>Evaluar como F(a) − F(b) en lugar de F(b) − F(a)</li>
+    <li>Aplicar la regla de potencia a 1/x</li>
+    <li>No usar paréntesis al sustituir los límites</li>
+    <li>Dar un número sin unidades en problemas aplicados</li>
+    <li>Ignorar la continuidad antes de aplicar el TFC</li>
+  </ul>
+</div>
+${nb(6)}`;
+
+/* ══ S7: SUSTITUCIÓN ══ */
+document.getElementById('s7-body').innerHTML=`
+<div class="stag">Sección 8</div>
+<div class="stitle">Método de sustitución</div>
+<div class="sdesc">La sustitución es la primera técnica de integración. Permite transformar una integral compleja en una integral conocida de la tabla básica. Es el proceso inverso de la regla de la cadena.</div>
+
+<div class="box bi">
+  <div class="bl">Idea central — regla de la cadena al revés</div>
+  <p>Si H(x) = F(g(x)), entonces H'(x) = F'(g(x))·g'(x). Al integrar, si aparece una función compuesta y algo proporcional a su derivada:</p>
+  <div class="formula">u = g(x) &nbsp;&nbsp;&nbsp;&nbsp; du = g'(x) dx
+∫ f(g(x))·g'(x) dx = ∫ f(u) du</div>
+</div>
+
+<div class="box bk">
+  <div class="bl">Señales de que sirve sustitución</div>
+  <ul>
+    <li>Hay una expresión dentro de una potencia, raíz, logaritmo o exponencial</li>
+    <li>Aparece multiplicando algo parecido a la derivada de esa expresión interna</li>
+    <li>Al cambiar a u, toda la integral queda escrita en términos de u</li>
+  </ul>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Procedimiento</p>
+<div class="box bs">
+  <div class="bl">6 pasos</div>
+  <div class="step-row"><span class="sn">1</span><span style="font-size:13px">Identificar la expresión interna y llamarla u.</span></div>
+  <div class="step-row"><span class="sn">2</span><span style="font-size:13px">Calcular du = g'(x) dx.</span></div>
+  <div class="step-row"><span class="sn">3</span><span style="font-size:13px">Reescribir toda la integral en términos de u y du.</span></div>
+  <div class="step-row"><span class="sn">4</span><span style="font-size:13px">Integrar usando la tabla básica.</span></div>
+  <div class="step-row"><span class="sn">5</span><span style="font-size:13px">Regresar a la variable original (si es indefinida).</span></div>
+  <div class="step-row"><span class="sn">6</span><span style="font-size:13px">Verificar derivando el resultado.</span></div>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Patrones frecuentes</p>
+<div class="eg-box">
+  <strong>Patrón 1 — Potencia con función interna:</strong><br>
+  ∫ 2x(x²+1)⁵ dx &nbsp;&nbsp; → &nbsp;&nbsp; u=x²+1, du=2x dx<br>
+  = ∫ u⁵ du = u⁶/6 + C = <strong>(x²+1)⁶/6 + C</strong><br><br>
+
+  <strong>Patrón 2 — Cociente que produce logaritmo:</strong><br>
+  ∫ 2x/(x²+1) dx &nbsp;&nbsp; → &nbsp;&nbsp; u=x²+1, du=2x dx<br>
+  = ∫ 1/u du = ln|u| + C = <strong>ln(x²+1) + C</strong><br><br>
+
+  <strong>Patrón 3 — Exponencial con argumento compuesto:</strong><br>
+  ∫ e^(3x) dx &nbsp;&nbsp; → &nbsp;&nbsp; u=3x, du=3 dx → dx=du/3<br>
+  = (1/3)∫ eᵘ du = <strong>(1/3)e^(3x) + C</strong><br><br>
+
+  <strong>Patrón 4 — Ajuste de constante:</strong><br>
+  ∫ x(x²+4)³ dx &nbsp;&nbsp; → &nbsp;&nbsp; u=x²+4, du=2x dx → x dx = du/2<br>
+  = (1/2)∫ u³ du = u⁴/8 + C = <strong>(x²+4)⁴/8 + C</strong>
+</div>
+
+<div class="box bp">
+  <div class="bl">Sustitución en integrales definidas — cambiar los límites</div>
+  <p>Al cambiar la variable en una integral definida, también deben cambiarse los límites:</p>
+  <div class="formula">Si u = g(x): límite inferior x=a → u=g(a)
+                    límite superior x=b → u=g(b)</div>
+  <p style="margin-top:.4rem"><strong>Ejemplo:</strong> ∫₀¹ 2x(x²+1)² dx &nbsp;→&nbsp; u=x²+1 &nbsp;→&nbsp; nuevos límites: u∈[1,2]<br>
+  = ∫₁² u² du = [u³/3]₁² = 8/3 − 1/3 = <strong>7/3</strong></p>
+</div>
+
+<div class="box be">
+  <div class="bl">Errores frecuentes en sustitución</div>
+  <ul>
+    <li>Escoger u correctamente pero no transformar toda la integral</li>
+    <li>Perder una constante (p.ej. el 1/3 cuando u=3x)</li>
+    <li>Dejar mezcladas x y u en la misma integral</li>
+    <li>En definidas: cambiar u pero no cambiar los límites</li>
+    <li>No regresar a la variable original en integrales indefinidas</li>
+  </ul>
+</div>
+${nb(7)}`;
+
+/* ══ S8: POR PARTES ══ */
+document.getElementById('s8-body').innerHTML=`
+<div class="stag">Sección 9</div>
+<div class="stitle">Integración por partes</div>
+<div class="sdesc">La integración por partes es útil cuando la integral es un producto de dos tipos de funciones y la sustitución no funciona. Viene directamente de la regla del producto para derivadas.</div>
+
+<div class="box bi">
+  <div class="bl">Origen — regla del producto al revés</div>
+  <p>Si (uv)' = u'v + uv', entonces integrando: uv = ∫ u'v dx + ∫ uv' dx. Despejando:</p>
+  <div class="formula formula-center">∫ u dv = uv − ∫ v du</div>
+</div>
+
+<div class="box bk">
+  <div class="bl">Los cuatro elementos</div>
+  <ul>
+    <li><strong>u:</strong> parte que vamos a derivar</li>
+    <li><strong>dv:</strong> parte que vamos a integrar</li>
+    <li><strong>du:</strong> derivada de u</li>
+    <li><strong>v:</strong> integral de dv</li>
+  </ul>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Regla ILATE — cómo elegir u</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Letra</th><th>Tipo</th><th>Ejemplos</th><th>Prioridad como u</th></tr>
+  <tr><td><strong>I</strong></td><td>Inversas trigonométricas</td><td>arctan x, arcsin x</td><td>1ª (más alta)</td></tr>
+  <tr><td><strong>L</strong></td><td>Logarítmicas</td><td>ln x, log x</td><td>2ª</td></tr>
+  <tr><td><strong>A</strong></td><td>Algebraicas</td><td>x, x², 3x+1</td><td>3ª</td></tr>
+  <tr><td><strong>T</strong></td><td>Trigonométricas</td><td>sin x, cos x</td><td>4ª</td></tr>
+  <tr><td><strong>E</strong></td><td>Exponenciales</td><td>eˣ, 2ˣ</td><td>5ª (más baja)</td></tr>
+</table>
+</div>
+<div class="nota">ILATE es una <strong>guía</strong>, no una ley. Siempre verificar que dv tenga antiderivada conocida y que la nueva integral ∫v du sea más simple.</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">Ejemplos guiados</p>
+<div class="eg-box">
+  <strong>Ejemplo 1:</strong> ∫ xeˣ dx &nbsp;&nbsp; (A antes que E en ILATE)<br>
+  u = x → du = dx<br>
+  dv = eˣdx → v = eˣ<br>
+  = xeˣ − ∫eˣ dx = xeˣ − eˣ + C = <strong>eˣ(x−1) + C</strong><br>
+  Verificación: d/dx[eˣ(x−1)] = eˣ(x−1) + eˣ = xeˣ ✓<br><br>
+
+  <strong>Ejemplo 2:</strong> ∫ x cos x dx &nbsp;&nbsp; (A antes que T en ILATE)<br>
+  u = x → du = dx<br>
+  dv = cos x dx → v = sin x<br>
+  = x sin x − ∫ sin x dx = x sin x + cos x + C<br><br>
+
+  <strong>Ejemplo 3:</strong> ∫ ln x dx = ∫ 1·ln x dx &nbsp;&nbsp; (L antes que A en ILATE)<br>
+  u = ln x → du = (1/x)dx<br>
+  dv = dx → v = x<br>
+  = x ln x − ∫ x·(1/x) dx = x ln x − ∫1 dx = <strong>x ln x − x + C</strong>
+</div>
+
+<hr>
+<p style="font-size:14px;font-weight:600;margin-bottom:.65rem">¿Sustitución o por partes?</p>
+<div class="g2">
+  <div class="box bs" style="margin-bottom:0">
+    <div class="bl">Usar sustitución cuando...</div>
+    <ul>
+      <li>Hay función interna g(x)</li>
+      <li>Aparece su derivada multiplicando</li>
+      <li>La integral se puede reducir a la tabla básica</li>
+    </ul>
+    <div class="eg-box" style="margin-top:.5rem">∫2x(x²+1)⁵dx ✓ sust.<br>∫(x/(x²+1))dx ✓ sust.</div>
+  </div>
+  <div class="box bp" style="margin-bottom:0">
+    <div class="bl">Usar por partes cuando...</div>
+    <ul>
+      <li>Hay producto de dos tipos de función</li>
+      <li>No hay sustitución natural</li>
+      <li>Derivar una parte simplifica el problema</li>
+    </ul>
+    <div class="eg-box" style="margin-top:.5rem">∫xeˣdx ✓ partes<br>∫ln x dx ✓ partes</div>
+  </div>
+</div>
+
+<div class="box be">
+  <div class="bl">Cuidado especial: ∫ x²e^(x³) dx</div>
+  <p>Aunque parece un producto, x² dx es proporcional a d(x³). Con u=x³, du=3x²dx: la integral queda (1/3)∫eᵘdu = (1/3)e^(x³)+C. Cuando la función compuesta y su derivada están presentes, la sustitución es preferible a las partes.</p>
+</div>
+${nb(8)}`;
+
+/* ══ S9: ACTIVIDADES ══ */
+document.getElementById('s9-body').innerHTML=`
+<div class="stag">Sección 10</div>
+<div class="stitle">Actividades para clase</div>
+<div class="sdesc">Cuatro grupos de ejercicios que integran todos los temas del curso. Trabaja en grupos antes de ver la solución.</div>
+
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:1.1rem;margin-bottom:.65rem">
+  <p style="font-size:14px;font-weight:600;margin-bottom:.6rem">Grupos de 3 — 20 minutos</p>
+  <div class="g2">
+    <div style="background:var(--blue-bg);border:1px solid var(--blue-b);border-radius:var(--r);padding:.85rem">
+      <div class="bl" style="color:var(--blue)">Grupo A — Integrales básicas</div>
+      <p style="font-size:12px;line-height:1.9">
+        Calcula y verifica derivando:<br>
+        1. ∫(5x⁴ − 3x² + 7) dx<br>
+        2. ∫(2/x + eˣ) dx<br>
+        3. ∫(4eˣ − 3 sin x) dx<br>
+        4. ∫(6 cos x + 2x) dx<br>
+        5. Halla C si F(0) = 5 en el ejercicio 1.
+      </p>
+    </div>
+    <div style="background:var(--green-bg);border:1px solid var(--green-b);border-radius:var(--r);padding:.85rem">
+      <div class="bl" style="color:var(--green)">Grupo B — TFC e integral definida</div>
+      <p style="font-size:12px;line-height:1.9">
+        Evalúa usando el TFC:<br>
+        1. ∫₀² (x²+1) dx<br>
+        2. ∫₁³ (2x−1) dx<br>
+        3. ∫₋₁¹ x² dx<br>
+        4. ∫₁⁴ (1/x) dx<br>
+        5. Si ∫₀² f dx=5 y ∫₂⁶ f dx=9, halla ∫₀⁶ f dx.
+      </p>
+    </div>
+    <div style="background:var(--yellow-bg);border:1px solid var(--yellow-b);border-radius:var(--r);padding:.85rem">
+      <div class="bl" style="color:var(--yellow)">Grupo C — Sustitución</div>
+      <p style="font-size:12px;line-height:1.9">
+        Resuelve por sustitución:<br>
+        1. ∫3x²(x³+4)⁵ dx<br>
+        2. ∫(2x/(x²+9)) dx<br>
+        3. ∫4e^(4x) dx<br>
+        4. ∫x(x²+2)⁴ dx<br>
+        5. ∫₀¹ 2x(x²+3)² dx
+      </p>
+    </div>
+    <div style="background:var(--purple-bg);border:1px solid var(--purple-b);border-radius:var(--r);padding:.85rem">
+      <div class="bl" style="color:var(--purple)">Grupo D — Por partes y decisión</div>
+      <p style="font-size:12px;line-height:1.9">
+        Resuelve e indica el método:<br>
+        1. ∫xeˣ dx<br>
+        2. ∫x sin x dx<br>
+        3. ∫x ln x dx<br>
+        4. ∫x²e^(x³) dx (¡ojo con el método!)<br>
+        5. ∫(2x/(x²+1)) dx (¡ojo con el método!)
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="box bw">
+  <div class="bl">Debate — 10 minutos</div>
+  <p>Un estudiante dice: "para ∫xeˣdx elijo u=eˣ porque E tiene la mayor potencia". ¿Tiene razón? ¿Qué le dirías? ¿Qué ocurriría si eligiera mal? Muestra el intento fallido y la solución correcta.</p>
+</div>
+
+<div class="box bi">
+  <div class="bl">Respuestas rápidas</div>
+  <div class="g2" style="margin-top:.4rem">
+    <div>
+      <p style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:.3rem">Grupo A</p>
+      <p style="font-size:12px;line-height:1.9;font-family:var(--mono)">1. x⁵−x³+7x+C<br>2. 2ln|x|+eˣ+C<br>3. 4eˣ+3cosx+C<br>4. 6sinx+x²+C<br>5. C=5</p>
+    </div>
+    <div>
+      <p style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:.3rem">Grupo B</p>
+      <p style="font-size:12px;line-height:1.9;font-family:var(--mono)">1. 14/3<br>2. 6<br>3. 2/3<br>4. ln4<br>5. 14</p>
+    </div>
+    <div>
+      <p style="font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:.3rem">Grupo C</p>
+      <p style="font-size:12px;line-height:1.9;font-family:var(--mono)">1. (x³+4)⁶/6+C<br>2. ln(x²+9)+C<br>3. e^(4x)+C<br>4. (x²+2)⁵/10+C<br>5. 37/3</p>
+    </div>
+    <div>
+      <p style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:.3rem">Grupo D</p>
+      <p style="font-size:12px;line-height:1.9;font-family:var(--mono)">1. eˣ(x−1)+C (partes)<br>2. −xcosx+sinx+C (partes)<br>3. x²lnx/2−x²/4+C (partes)<br>4. e^(x³)/3+C (sust.)<br>5. ln(x²+1)+C (sust.)</p>
+    </div>
+  </div>
+</div>
+${nb(9)}`;
+
+/* ══ S10: QUIZ ══ */
+const qdata=[
+  {
+    q:'La función F(x) = x⁴ es una antiderivada de:',
+    opts:['f(x) = x³','f(x) = 4x³','f(x) = x⁴/4','f(x) = 4x⁴'],
+    ans:1,
+    exp:'Si F(x) = x⁴ entonces F\'(x) = 4x³. La antiderivada de f(x) = 4x³ es F(x) = x⁴ + C.'
+  },
+  {
+    q:'¿Por qué se escribe +C en la integral indefinida ∫3x² dx = x³ + C?',
+    opts:['Porque C = 0 siempre','Porque la derivada de cualquier constante es cero: al integrar debe recuperarse','Porque C es el valor inicial de x','Porque es un error y no debería escribirse'],
+    ans:1,
+    exp:'La constante desaparece al derivar. Por eso, al integrar, debe recuperarse como C arbitraria. Omitir C significa no mostrar la familia completa de antiderivadas.'
+  },
+  {
+    q:'Calcula ∫(4x³ − 6x + 5) dx:',
+    opts:['x⁴ − 3x² + 5x + C','4x⁴ − 6x² + 5x + C','x⁴ − 6x + 5 + C','12x² − 6 + C'],
+    ans:0,
+    exp:'Integrando término a término: ∫4x³dx = x⁴, ∫6x dx = 3x², ∫5 dx = 5x. Resultado: x⁴ − 3x² + 5x + C.'
+  },
+  {
+    q:'¿Qué representa ∫₀⁶ v(t) dt donde v(t) son ventas diarias en unidades/día?',
+    opts:['La tasa de ventas en t=6','Las ventas acumuladas entre el día 0 y el día 6','El precio promedio de venta','La derivada de las ventas'],
+    ans:1,
+    exp:'La integral definida con unidades (unidades/día)·(día) = unidades, representa la acumulación total de ventas entre t=0 y t=6.'
+  },
+  {
+    q:'Al aproximar el área bajo f(x)=x² en [0,2] con n=4 rectángulos derechos, el resultado es:',
+    opts:['1.75','2.667','3.75','4.00'],
+    ans:2,
+    exp:'Con Δx=0.5 y puntos x₁=0.5, x₂=1, x₃=1.5, x₄=2: A ≈ 0.125+0.500+1.125+2.000 = 3.75. El valor exacto es 8/3 ≈ 2.667.'
+  },
+  {
+    q:'Para calcular ∫₀² (x²+1) dx usando el TFC, primero se encuentra F(x) = x³/3+x. El resultado es:',
+    opts:['8','14/3','4','10/3'],
+    ans:1,
+    exp:'[x³/3+x]₀² = (8/3+2)−0 = 8/3+6/3 = 14/3.'
+  },
+  {
+    q:'¿Por qué NO se puede aplicar el TFC directamente a ∫₋₁¹ (1/x²) dx?',
+    opts:['Porque la función no tiene antiderivada','Porque 1/x² no es continua en [−1,1]: tiene una discontinuidad en x=0','Porque el intervalo es simétrico','Porque el resultado sería negativo'],
+    ans:1,
+    exp:'1/x² no está definida en x=0, que pertenece al intervalo [−1,1]. Aplicar el TFC produciría un resultado absurdo (−2 para una función siempre positiva). Debe tratarse como integral impropia.'
+  },
+  {
+    q:'Para ∫2x(x²+1)⁵ dx, eligiendo u=x²+1 se obtiene du=2x dx. La integral transformada es:',
+    opts:['∫u⁵ du','∫2u⁵ du','∫u⁵ dx','∫(u+1)⁵ du'],
+    ans:0,
+    exp:'(x²+1)⁵ → u⁵ y 2x dx → du. La integral queda ∫u⁵du = u⁶/6+C = (x²+1)⁶/6+C.'
+  },
+  {
+    q:'Para ∫xeˣ dx usando integración por partes con ILATE, la elección correcta es:',
+    opts:['u=eˣ, dv=x dx','u=x, dv=eˣ dx','u=xeˣ, dv=dx','u=1, dv=xeˣ dx'],
+    ans:1,
+    exp:'ILATE: A (algebraica x) tiene mayor prioridad que E (exponencial eˣ). Por eso u=x, dv=eˣdx. Esto da du=dx, v=eˣ, y el resultado es eˣ(x−1)+C.'
+  },
+  {
+    q:'¿Cuál de estas integrales se resuelve mejor por sustitución y no por partes?',
+    opts:['∫ x ln x dx','∫ x sin x dx','∫ x(x²+1)³ dx','∫ xeˣ dx'],
+    ans:2,
+    exp:'∫x(x²+1)³dx: con u=x²+1, du=2x dx → x dx=du/2. La integral queda (1/2)∫u³du. Las otras tres tienen productos de tipos distintos (ln, trig, exp con algebraica) que requieren integración por partes.'
+  },
+];
+let qsels={},qdone=false;
+function buildQuiz(){
+  qsels={};qdone=false;
+  document.getElementById('s10-body').innerHTML=`
+  <div class="stag">Sección 11</div><div class="stitle">Quiz de comprensión</div>
+  <div class="sdesc">10 preguntas que cubren todos los temas del curso. Retroalimentación inmediata en cada respuesta.</div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-n" id="qok">0</div><div class="stat-l">Correctas</div></div>
+    <div class="stat"><div class="stat-n" id="qbad" style="color:var(--red)">0</div><div class="stat-l">Incorrectas</div></div>
+    <div class="stat"><div class="stat-n" id="qleft">10</div><div class="stat-l">Por responder</div></div>
+  </div>
+  <div>${qdata.map((q,i)=>`
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:.9rem;margin-bottom:.55rem">
+      <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-bottom:.35rem">Pregunta ${i+1}</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:.6rem;line-height:1.6;color:var(--text)">${q.q}</div>
+      ${q.opts.map((o,j)=>`<button class="qopt" onclick="selQ(${i},${j})" data-qi="${i}" data-oi="${j}"><span class="qltr">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}
+      <div class="qfb" id="qfb${i}"></div>
+    </div>`).join('')}</div>
+  <div id="qbtns" style="display:flex;gap:.75rem;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+    <button class="btn btn-g" onclick="goSec(9)">&#8592; Actividades</button>
+    <button class="btn btn-p" onclick="submitQ()">Finalizar y ver puntaje</button>
+  </div>
+  <div class="score-card" id="scard">
+    <div class="score-num" id="snum">0/10</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:.25rem">puntaje final</div>
+    <div style="font-size:15px;font-weight:600;margin-top:.85rem;color:var(--text)" id="smsg"></div>
+    <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="buildQuiz()">Repetir quiz</button>
+      <button class="btn" onclick="goSec(11)">Ir al simulacro →</button>
+    </div>
+  </div>`;
+}
+function selQ(qi,oi){
+  if(qdone)return;
+  qsels[qi]=oi;
+  document.querySelectorAll('[data-qi="'+qi+'"]').forEach(b=>b.classList.remove('sel'));
+  document.querySelector('[data-qi="'+qi+'"][data-oi="'+oi+'"]').classList.add('sel');
+  const el=document.getElementById('qleft');if(el)el.textContent=qdata.length-Object.keys(qsels).length;
+}
+function submitQ(){
+  qdone=true;let ok=0;
+  qdata.forEach((q,i)=>{
+    const sel=qsels[i];
+    document.querySelectorAll('[data-qi="'+i+'"]').forEach(b=>{
+      const oi=parseInt(b.dataset.oi);
+      b.classList.remove('sel');b.style.pointerEvents='none';
+      if(oi===q.ans)b.classList.add('ok');
+      else if(sel!==undefined&&oi===sel)b.classList.add('bad');
+    });
+    if(sel===q.ans)ok++;
+    const fb=document.getElementById('qfb'+i);
+    fb.className='qfb show '+(sel===q.ans?'ok':'bad');
+    fb.innerHTML=(sel===q.ans?'<strong>Correcto. </strong>':'<strong>Incorrecto. </strong>')+q.exp;
+  });
+  document.getElementById('qok').textContent=ok;
+  document.getElementById('qbad').textContent=qdata.length-ok;
+  document.getElementById('qleft').textContent=0;
+  document.getElementById('snum').textContent=ok+'/'+qdata.length;
+  const msgs=['Repasa los métodos y la tabla de integrales básicas.','Buen avance — revisa los errores antes del parcial.','Muy bien — dominas el curso.','Excelente — listo para el parcial.'];
+  document.getElementById('smsg').textContent=msgs[ok<=3?0:ok<=6?1:ok<=8?2:3];
+  document.getElementById('scard').classList.add('show');
+  document.getElementById('qbtns').style.display='none';
+  nav.children[10].classList.add('done');
+}
+buildQuiz();
+
+/* ══ S11: SIMULACRO ══ */
+document.getElementById('s11-body').innerHTML=`
+<div class="stag">Sección 12</div><div class="stitle">Simulacro tipo parcial</div>
+<div class="sdesc">5 preguntas como en el parcial real. Resuélvelas en papel antes de ver la solución. Tiempo sugerido: 90 minutos.</div>
+
+<div class="parcial-header">
+  <div class="parcial-titulo">Parcial — Integración · Matemáticas II</div>
+  <div class="parcial-sub">Administración de Empresas · UDI &nbsp;·&nbsp; 5 preguntas &nbsp;·&nbsp; 100 puntos &nbsp;·&nbsp; 90 minutos</div>
+  <div style="font-size:12px;color:var(--muted);margin-top:.35rem">Docente: Eder Santiago Martelo Gómez &nbsp;·&nbsp; Muestra todo el procedimiento. Respuestas sin justificación no se califican.</div>
+</div>
+
+<div class="pregunta">
+  <div class="preg-head"><div class="preg-num">1</div><div class="preg-titulo">Integrales indefinidas — tabla básica</div><div class="preg-pts">20 pts</div></div>
+  <div class="preg-body">
+    <div class="preg-enun">Calcula las siguientes integrales indefinidas y verifica al menos una de ellas derivando el resultado.</div>
+    <div class="parte">(a) ∫(5x⁴ − 3x² + 7) dx</div>
+    <div class="parte">(b) ∫(2/x + eˣ) dx</div>
+    <div class="parte">(c) ∫(4eˣ − 3 sin x) dx</div>
+    <div class="parte">(d) Una empresa tiene costo marginal r(q) = 6000 + 30q. Halla C(q) sabiendo que C(0) = 300 000.</div>
+    <button class="sol-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Ocultar solución ↑':'Ver solución ↓'">Ver solución ↓</button>
+    <div class="sol-body">
+      <div class="sol-tag">Solución completa</div>
+      <div class="sol-parte"><div class="sol-lbl">(a)</div>
+        <p style="font-size:13px;font-family:var(--mono)">∫(5x⁴−3x²+7)dx = x⁵ − x³ + 7x + C<br>Verif.: d/dx(x⁵−x³+7x+C) = 5x⁴−3x²+7 ✓</p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(b)</div>
+        <p style="font-size:13px;font-family:var(--mono)">∫(2/x+eˣ)dx = 2ln|x| + eˣ + C</p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(c)</div>
+        <p style="font-size:13px;font-family:var(--mono)">∫(4eˣ−3sinx)dx = 4eˣ + 3cosx + C<br>(∫−3sinx dx = 3cosx por el signo negativo de ∫sinx = −cosx)</p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(d)</div>
+        <p style="font-size:13px;line-height:1.85">C(q) = ∫(6000+30q)dq = 6000q + 15q² + C<br>C(0) = 300000 → C = 300000<br><strong>C(q) = 6000q + 15q² + 300000</strong><br>Interpretación: $300 000 es el costo fijo inicial (sin producción).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pregunta">
+  <div class="preg-head"><div class="preg-num">2</div><div class="preg-titulo">Integral definida y TFC</div><div class="preg-pts">20 pts</div></div>
+  <div class="preg-body">
+    <div class="preg-enun">Evalúa las siguientes integrales definidas usando el Teorema Fundamental del Cálculo. Indica la antiderivada usada y muestra la evaluación en los límites.</div>
+    <div class="parte">(a) ∫₀² (x²+1) dx</div>
+    <div class="parte">(b) ∫₁³ (2x−1) dx</div>
+    <div class="parte">(c) ∫₁⁴ (1/x) dx</div>
+    <div class="parte">(d) Una empresa tiene tasa de ventas v(t) = 30 + 4t (unidades/día). Calcula las ventas acumuladas entre t=0 y t=5. Interpreta el resultado con unidades.</div>
+    <button class="sol-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Ocultar solución ↑':'Ver solución ↓'">Ver solución ↓</button>
+    <div class="sol-body">
+      <div class="sol-tag">Solución completa</div>
+      <div class="sol-parte"><div class="sol-lbl">(a)</div>
+        <p style="font-size:13px;font-family:var(--mono)">F(x) = x³/3+x<br>[x³/3+x]₀² = (8/3+2)−0 = 8/3+6/3 = <strong>14/3</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(b)</div>
+        <p style="font-size:13px;font-family:var(--mono)">F(x) = x²−x<br>[x²−x]₁³ = (9−3)−(1−1) = 6−0 = <strong>6</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(c)</div>
+        <p style="font-size:13px;font-family:var(--mono)">F(x) = ln|x|<br>[ln|x|]₁⁴ = ln4−ln1 = ln4−0 = <strong>ln 4 ≈ 1.386</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(d)</div>
+        <p style="font-size:13px;line-height:1.85">∫₀⁵(30+4t)dt = [30t+2t²]₀⁵ = (150+50)−0 = <strong>200 unidades</strong><br>Unidades: (unidades/día)·(días) = unidades ✓<br>La empresa vendió 200 unidades en los primeros 5 días.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pregunta">
+  <div class="preg-head"><div class="preg-num">3</div><div class="preg-titulo">Sumas de Riemann — comprensión conceptual</div><div class="preg-pts">20 pts</div></div>
+  <div class="preg-body">
+    <div class="preg-enun">Una empresa estima que sus ventas diarias siguen el modelo v(t) = 20 + 5t (unidades/día) para t ∈ [0, 4].</div>
+    <div class="parte">(a) Aproxima las ventas acumuladas con n=4 rectángulos derechos. Construye la tabla completa.</div>
+    <div class="parte">(b) Calcula el valor exacto usando el TFC y compara con la aproximación.</div>
+    <div class="parte">(c) ¿Por qué la aproximación con rectángulos derechos sobreestima el valor exacto en este caso?</div>
+    <div class="parte">(d) Explica en tus palabras por qué la integral definida es el límite de sumas de Riemann cuando n→∞.</div>
+    <button class="sol-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Ocultar solución ↑':'Ver solución ↓'">Ver solución ↓</button>
+    <div class="sol-body">
+      <div class="sol-tag">Solución completa</div>
+      <div class="sol-parte"><div class="sol-lbl">(a) Tabla</div>
+        <div class="table-wrap">
+        <table>
+          <tr><th>i</th><th>tᵢ (derecho)</th><th>v(tᵢ)=20+5tᵢ</th><th>v(tᵢ)·Δt</th></tr>
+          <tr><td>1</td><td>1</td><td>25</td><td>25</td></tr>
+          <tr><td>2</td><td>2</td><td>30</td><td>30</td></tr>
+          <tr><td>3</td><td>3</td><td>35</td><td>35</td></tr>
+          <tr><td>4</td><td>4</td><td>40</td><td>40</td></tr>
+        </table>
+        </div>
+        <p style="font-size:13px;margin-top:.4rem">Δt = 1. Suma ≈ 25+30+35+40 = <strong>130 unidades</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(b) Valor exacto</div>
+        <p style="font-size:13px;font-family:var(--mono)">∫₀⁴(20+5t)dt = [20t+5t²/2]₀⁴<br>= (80+40)−0 = <strong>120 unidades</strong><br>Error: 130−120 = 10 unidades (≈8.3% de sobreestimación)</p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(c) ¿Por qué sobreestima?</div>
+        <p style="font-size:13px;line-height:1.75">v(t) = 20+5t es una función creciente. Con rectángulos derechos, la altura de cada rectángulo es el valor de la función en el extremo derecho del intervalo, que es el máximo de la función en ese subintervalo. Por eso los rectángulos siempre quedan por encima de la curva.</p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(d) Explicación conceptual</div>
+        <p style="font-size:13px;line-height:1.75">Cuando n→∞, Δt→0 y cada rectángulo se hace infinitamente delgado. La suma de infinitos rectángulos infinitamente delgados captura perfectamente el área bajo la curva sin dejar huecos ni sobrepasar. Ese límite es exactamente la integral definida.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pregunta">
+  <div class="preg-head"><div class="preg-num">4</div><div class="preg-titulo">Método de sustitución</div><div class="preg-pts">20 pts</div></div>
+  <div class="preg-body">
+    <div class="preg-enun">Resuelve las siguientes integrales usando el método de sustitución. Indica u, du, los límites transformados (si aplica) y verifica al menos una.</div>
+    <div class="parte">(a) ∫ 3x²(x³+4)⁵ dx</div>
+    <div class="parte">(b) ∫ (2x/(x²+9)) dx</div>
+    <div class="parte">(c) ∫₀¹ 2x(x²+1)³ dx (cambia los límites)</div>
+    <div class="parte">(d) ∫ x(x²+2)⁴ dx (ajusta la constante)</div>
+    <button class="sol-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Ocultar solución ↑':'Ver solución ↓'">Ver solución ↓</button>
+    <div class="sol-body">
+      <div class="sol-tag">Solución completa</div>
+      <div class="sol-parte"><div class="sol-lbl">(a)</div>
+        <p style="font-size:13px;line-height:1.85">u=x³+4, du=3x²dx<br>∫u⁵du = u⁶/6+C = <strong>(x³+4)⁶/6+C</strong><br>Verif.: d/dx[(x³+4)⁶/6] = 6(x³+4)⁵·3x²/6 = 3x²(x³+4)⁵ ✓</p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(b)</div>
+        <p style="font-size:13px;line-height:1.85">u=x²+9, du=2x dx<br>∫(1/u)du = ln|u|+C = <strong>ln(x²+9)+C</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(c)</div>
+        <p style="font-size:13px;line-height:1.85">u=x²+1, du=2x dx<br>Límites: x=0→u=1; x=1→u=2<br>∫₁² u³ du = [u⁴/4]₁² = 16/4−1/4 = <strong>15/4</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(d)</div>
+        <p style="font-size:13px;line-height:1.85">u=x²+2, du=2x dx → x dx = du/2<br>∫x(x²+2)⁴dx = (1/2)∫u⁴du = u⁵/10+C = <strong>(x²+2)⁵/10+C</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pregunta">
+  <div class="preg-head"><div class="preg-num">5</div><div class="preg-titulo">Problema integrador — decisión de método y aplicación</div><div class="preg-pts">20 pts</div></div>
+  <div class="preg-body">
+    <div class="preg-enun">Para cada integral, indica primero el método más adecuado (tabla básica, sustitución o por partes) justificando brevemente tu elección, luego resuélvela.</div>
+    <div class="parte">(a) ∫ x ln x dx</div>
+    <div class="parte">(b) ∫ x²e^(x³) dx</div>
+    <div class="parte">(c) ∫ x sin x dx</div>
+    <div class="parte">(d) Una empresa tiene función de ingresos I(t) = te^t (miles de pesos/mes). Calcula el ingreso acumulado entre t=0 y t=2. Interpreta el resultado.</div>
+    <button class="sol-btn" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'Ocultar solución ↑':'Ver solución ↓'">Ver solución ↓</button>
+    <div class="sol-body">
+      <div class="sol-tag">Solución completa</div>
+      <div class="sol-parte"><div class="sol-lbl">(a) ∫ x ln x dx — Por partes (L antes que A en ILATE)</div>
+        <p style="font-size:13px;line-height:1.85">u=ln x → du=(1/x)dx &nbsp;&nbsp; dv=x dx → v=x²/2<br>= (x²/2)ln x − ∫(x²/2)·(1/x)dx = (x²/2)ln x − (1/2)∫x dx<br>= (x²/2)ln x − x²/4 + C = <strong>x²(2ln x−1)/4 + C</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(b) ∫ x²e^(x³) dx — Sustitución (x² es derivada de x³/3)</div>
+        <p style="font-size:13px;line-height:1.85">u=x³, du=3x²dx → x²dx = du/3<br>(1/3)∫eᵘdu = (1/3)eᵘ+C = <strong>(1/3)e^(x³)+C</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(c) ∫ x sin x dx — Por partes (A antes que T en ILATE)</div>
+        <p style="font-size:13px;line-height:1.85">u=x → du=dx &nbsp;&nbsp; dv=sin x dx → v=−cos x<br>= −x cos x − ∫(−cos x)dx = −x cos x + sin x + C = <strong>sin x − x cos x + C</strong></p>
+      </div>
+      <div class="sol-parte"><div class="sol-lbl">(d) Ingreso acumulado — Por partes</div>
+        <p style="font-size:13px;line-height:1.85">∫₀² teᵗ dt con u=t, dv=eᵗdt → du=dt, v=eᵗ<br>= [teᵗ]₀² − ∫₀² eᵗdt = 2e² − [eᵗ]₀² = 2e² − (e²−1) = e² + 1<br><strong>Ingreso acumulado ≈ e²+1 ≈ 8.389 miles de pesos</strong> en los primeros 2 meses.<br>Interpretación: la empresa acumuló aproximadamente $8 389 en ingresos durante los dos primeros meses, con una tasa de ingreso creciente (te^t aumenta con t).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-btns">
+  <button class="btn btn-g" onclick="goSec(10)">← Quiz</button>
+  <button class="btn btn-p" onclick="goSec(0)">Volver al inicio</button>
+</div>`;
+</script>
+</body>
+</html>
